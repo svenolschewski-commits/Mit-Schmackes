@@ -1,11 +1,4 @@
-Mit Schmackes – Update 1.9
-
-1. Vor dem Update eine Sicherung exportieren.
-2. index.html und sw.js im bestehenden GitHub-Repository ersetzen.
-3. Nach Veröffentlichung https://svenolschewski-commits.github.io/Mit-Schmackes/?v=19 in Safari öffnen.
-
-Neu: Startmenü, Auswahl des ersten Keglers unter den Anwesenden, Anzeige des letzten Startkeglers und Archivspeicherung, stets sichtbare Einzelbetragsfelder für jedes Spiel. Die Live-Freigabe bleibt nach dem Start des Abends über Start erreichbar und muss bewusst aktiviert werden.
-
-Firebase: Die Regeln aus 1.8 bleiben unverändert. Falls die Regeln aus 1.8 noch nicht eingerichtet sind, müssen sie für die Live-Betragsanzeige weiterhin veröffentlicht werden.
-
-Ältere Abende ohne gespeicherten Startkegler zeigen Nicht erfasst. Bereits gespeicherte Mitglieder, Buchungen und Firebase-Einstellungen bleiben unverändert.
+Mit Schmackes – Version 2.0
+index.html und sw.js im GitHub-Repository ersetzen.
+Neue grüne Schnellwahl je Kegler: 1,00 € / 1,50 € ersetzen den individuellen Betrag.
+Keine neuen Firebase-Regeln erforderlich. Vorab lokale Datensicherung empfohlen.
