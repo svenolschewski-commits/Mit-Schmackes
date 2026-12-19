@@ -1,0 +1,113 @@
+MIT SCHMACKES – VERSION 3.0
+Drei Zugänge · ohne PIN im laufenden Betrieb
+
+WICHTIG: Vor dem Update auf dem bisherigen Kassenwart-Gerät unter Mehr > App-Export
+eine vollständige JSON-Sicherung erstellen und aufbewahren. Nicht in GitHub hochladen!
+Die vorhandenen Daten im Browser bleiben bei der Aktualisierung grundsätzlich erhalten.
+Wenn du die App auf einem neuen Gerät oder in einem anderen Browser öffnest, zuerst
+den bisherigen Clubstand übernehmen. Alte Mitglieder werden nicht öffentlich im
+Quellcode hinterlegt; vorhandene Mitglieder aus dem Export bleiben erhalten.
+
+1. FIREBASE EINMALIG EINRICHTEN (Sven / Admin)
+   https://console.firebase.google.com/
+   a) Öffne dein bisheriges Firebase-Projekt.
+   b) Authentication > Sign-in method:
+      E-Mail/Passwort (für deinen Admin-Zugang) aktivieren bzw. beibehalten.
+      Zusätzlich "Anonym" / "Anonymous" aktivieren. So erhalten Kassenwart und
+      Kegler nach der Einladung im Hintergrund eine eigene Anmeldung ohne Passwort.
+   c) Authentication > Users: Kopiere die UID deines bisherigen Admin-Kontos
+      (nicht die E-Mail-Adresse).
+   d) Realtime Database > Daten: Erstelle unterhalb der Wurzel einen Knoten
+      clubAdmins und darin ein Kind mit genau dieser UID als Schlüssel.
+      Der Wert muss der boolesche Wert true sein (NICHT der Text "true").
+      Ergebnis (nur Beispiel, nicht als komplette Datenbank importieren):
+      clubAdmins
+        DEINE_FIREBASE_UID: true
+      Lass alle bisherigen Daten, insbesondere privateBackups, unangetastet.
+   e) Realtime Database > Regeln: Ersetze den bisherigen Regeltext durch den
+      kompletten Inhalt von Firebase-Regeln-v3.0.json und klicke Veröffentlichen.
+      Diese Regeln verweigern unberechtigte Lese- und Schreibzugriffe.
+      Achtung: Vorhandene öffentliche Live-Links werden bewusst deaktiviert.
+      Wenn dein Firebase-Projekt noch andere Apps beherbergt: Regeln zuerst
+      gemeinsam prüfen, damit deren Zugriffe nicht versehentlich gesperrt werden.
+   f) Falls im Projekt die automatische Löschung anonymer Konten aktiviert ist,
+      diese für dauerhafte Gerätezugänge deaktivieren.
+
+2. APP AKTUALISIEREN
+   Die ZIP-Datei entpacken. In dein GitHub-Repository
+   https://github.com/svenolschewski-commits/Mit-Schmackes
+   nur index.html und sw.js ins Hauptverzeichnis hochladen und committen.
+   Bestehende manifest.webmanifest und icon.png bleiben unverändert.
+   Firebase-Regeln und Anleitung müssen nicht in GitHub hochgeladen werden.
+   Die App nach dem Deployment online öffnen, aktualisieren, neu starten.
+   Im Kopf muss "Version 3.0" stehen. Bei einem alten Cache gegebenenfalls
+   das Online-Update der App abwarten und erneut öffnen. Keine Website-Daten
+   löschen, bevor du den App-Export gesichert hast.
+
+3. ADMIN-ZUGANG AKTIVIEREN
+   Starte zuerst auf dem bisherigen Gerät mit den vorhandenen Kegelabenden.
+   Auf der Willkommensseite "Admin · Ersteinrichtung / Wiederherstellung" öffnen.
+   Falls möglich: "Vorhandene Firebase-Anmeldung übernehmen".
+   Alternativ die bisherige Firebase-Realtime-Database-Adresse, Web-API-Key,
+   E-Mail und Passwort einmalig eingeben. Kein Passwort wird in den App-Export
+   aufgenommen. Der Admin-Zugang bleibt anschließend auf diesem Gerät gespeichert.
+   Prüfe Mitglieder, Kassenbestand, alte Abende und Statistik. Beim ersten
+   erfolgreichen Abgleich veröffentlicht die App den vorhandenen Clubstand.
+   Wenn du ausschließlich eine alte private Firebase-Sicherung hast:
+   Mehr > Mitglieder & Einstellungen > Frühere private Online-Sicherung
+   wiederherstellen (ersetzt den lokalen Stand); anschließend synchronisieren.
+   Falls ein anderer Online-Stand existiert, erfolgt keine automatische Ersetzung.
+   Vor einer bewussten Entscheidung immer den lokalen Datenbestand exportieren.
+
+4. KASSENWART UND KEGLER EINLADEN
+   Admin: Mehr > Mitglieder & Einstellungen > Club-Zugänge.
+   Namen/Gerät eintragen, Rolle auswählen, "Einladung erstellen", Link teilen.
+   Jede Person bzw. jedes Gerät erhält einen eigenen Link. Er gilt einmalig und
+   muss innerhalb von sieben Tagen aktiviert werden. Nach Aktivierung bleibt
+   der Zugang gespeichert, bis er abgemeldet, entzogen oder vom Browser gelöscht wird.
+   Der Kassenwart sieht die vollständige Bedienoberfläche und kann auch offline
+   buchen. Nur Admin darf Einladungen erstellen und Zugänge entziehen.
+   Kegler sehen Kasse, offene Beträge aller Personen, laufenden Abend, Statistik
+   und vergangene Abende, können aber nichts buchen oder korrigieren.
+   Keine PIN, kein Passwort und kein ständiges Anmelden im täglichen Gebrauch.
+
+   Empfehlung für Home-Bildschirm: Die App zuerst als Web-App installieren.
+   Dann in DER installierten App den Einladungslink einfügen und aktivieren.
+   Safari und eine installierte Web-App können getrennte Speicher haben.
+   Falls der Link im normalen Browser bereits verbraucht wurde, für die
+   installierte App einen neuen Einladungslink erzeugen. Einen Link pro Gerät nutzen.
+
+5. WAS PASSIERT OFFLINE?
+   Ersteinrichtung braucht Internet. Danach zeigt die App den letzten
+   synchronisierten Stand. Admin und Kassenwart können offline buchen.
+   Sobald Internet wieder da ist, synchronisiert die App automatisch.
+   Wenn zwei Geräte auf Basis unterschiedlicher Datenstände Änderungen machen,
+   werden diese NICHT automatisch zusammengeführt. Beide Stände bleiben erhalten.
+   Vor jeder Konfliktlösung lokalen App-Export erstellen und mit dem anderen
+   Verantwortlichen abstimmen. "Online-Stand übernehmen" ersetzt lokale Daten.
+   Nur der Admin kann bewusst die lokale Version erneut veröffentlichen.
+   Empfehlung: Während eines Kegelabends nur EIN Gerät aktiv zum Buchen nutzen.
+   Kein Zugriffsschutz für lokal gespeicherte Daten gegen jemanden, der ein
+   entsperrtes Gerät technisch untersucht. Gerät mit normaler Gerätesperre schützen.
+   Entzogene Zugänge werden bei der nächsten Online-Prüfung gesperrt; offline
+   gespeicherte Lesedaten können nicht aus der Ferne sofort gelöscht werden.
+   Einladungslinks vertraulich behandeln – wer einen unbenutzten Link besitzt,
+   kann dessen zugewiesene Rolle einmalig aktivieren.
+
+6. FUNKTIONSTEST VOR DEM ERSTEN ECHTEN ABEND
+   - Admin sieht vollständige Verwaltung und Club-Zugänge.
+   - Kassenwart-Einladung auf einem zweiten Gerät aktivieren. Testbuchung erstellen.
+   - Mit einer separaten Kegler-Einladung prüfen: Kasse und offene Beträge sichtbar,
+     keine Buchungs- oder Verwaltungsbuttons, Testbuchung erscheint nach Abgleich.
+   - App neu starten: Startmenü und automatisch gespeicherter Zugang.
+   - Flugmodus: Lesestand erscheint; Kassenwart kann lokal buchen.
+   - Internet einschalten: Synchronisation prüfen und Testbuchung korrigieren/löschen.
+   - Kegler-Zugang entziehen und mit dessen Gerät erneut aktualisieren: gesperrt.
+   - Bei Fehlern: keine echten Kassenbuchungen vornehmen, erst Einrichtung prüfen.
+
+TESTSTATUS
+JavaScript-Syntax, Firebase-Regel-JSON, simulierte Anmeldungen/Einladungen,
+Kassenbestand, Trinkgeld, aktuelle/offene Posten, Rollen, Sperrung, Offline-Cache
+und Konfliktprüfung wurden lokal getestet. Die Regeln wurden logisch geprüft.
+Echte Firebase-Berechtigungen und das konkrete Samsung-Tablet sind noch nicht
+live getestet. Die Dateien sind nicht automatisch auf GitHub/Firebase veröffentlicht.
