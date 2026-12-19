@@ -1,0 +1,38 @@
+MIT SCHMACKES – VERSION 3.1
+
+Die Pflichtanmeldung und die Rollen aus Version 3.0 wurden zurückgenommen.
+Grundlage ist die bisherige Version 2.6 mit allen dort vorhandenen Funktionen.
+Die App startet wieder direkt im Startmenü. Kein Admin, keine PIN, keine
+Einladung und keine Firebase-Anmeldung für die lokale Nutzung erforderlich.
+
+UPDATE:
+1. ZIP entpacken.
+2. Auf GitHub im Hauptverzeichnis nur index.html und sw.js ersetzen.
+   manifest.webmanifest und icon.png bleiben unverändert.
+3. Die App online aktualisieren. Im Kopf muss Version 3.1 stehen.
+   Wenn sie noch Version 3.0 anzeigt, App schließen und online neu öffnen.
+4. App-Export unter Mehr erstellen, sobald der Zugriff wieder funktioniert.
+   NICHT die Browser-/Website-Daten löschen: Die bisherigen Kegelabende,
+   Mitglieder, Kassenbuchungen und Einstellungen sind dort gespeichert.
+
+Die lokalen Daten werden über denselben Speicherschlüssel wie in Version 2.6
+und 3.0 gelesen. Sie sind auf demselben Gerät, in demselben Browser und
+unter derselben Web-Adresse weiterhin vorhanden, sofern sie nicht gelöscht
+wurden. Daten aus einem früheren Export können über App-Import eingelesen
+werden. Nur einmal in Firebase gespeicherte, nicht lokal übernommene
+3.0-Daten werden NICHT automatisch heruntergeladen.
+
+Die optionalen früheren Online-Funktionen (privates Backup und Live-Ansicht)
+bleiben im Umfang der Version 2.6. Wenn die Firebase-Regeln aus 3.0 schon
+veröffentlicht wurden, können diese älteren Online-Funktionen gesperrt sein.
+Die lokale App ist davon unabhängig. Die Firebase-Regeln nicht einfach
+öffnen bzw. öffentlich lesbar oder beschreibbar machen. Keine neuen
+Firebase-Einstellungen sind für den lokalen Betrieb erforderlich.
+Version 3.1 verteilt keine Benutzer- oder Admin-Zugänge und synchronisiert
+Kassenbuchungen nicht mehr zwischen unterschiedlichen Geräten. Jeder Nutzer
+hat seinen eigenen lokalen Datenbestand und die vollständige Bedienoberfläche.
+
+Geprüft: JavaScript-Syntax; simulierter Offline-Start ohne Anmeldung,
+vorhandene lokale Daten, Kassenansicht, Export-/Import-Navigation und
+Trinkgeldvorschläge. Kein Test auf deinem konkreten Gerät und keine
+automatische Veröffentlichung bei GitHub.
